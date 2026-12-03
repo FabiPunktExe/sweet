@@ -10,12 +10,19 @@ import web.dom.document
 import web.html.HTMLDivElement
 import web.html.HTMLElement
 
+object ColumnScopeImpl : ColumnScope {
+    override fun Modifier.weight(weight: Float): Modifier {
+        require(weight > 0f) { "invalid weight; must be greater than zero" }
+        return this then WeightElement(weight)
+    }
+}
+
 @Composable
 actual fun Column(
     modifier: Modifier,
     verticalArrangement: Arrangement,
     horizontalAlignment: Alignment,
-    content: @Composable () -> Unit
+    content: @Composable ColumnScope.() -> Unit
 ) {
     ComposeNode<HTMLDivElement, DomApplier>(
         factory = {
@@ -32,6 +39,6 @@ actual fun Column(
             set(horizontalAlignment, HTMLDivElement::applyAlignment)
             set(modifier, HTMLElement::applyModifier)
         },
-        content = content
+        content = { ColumnScopeImpl.content() }
     )
 }

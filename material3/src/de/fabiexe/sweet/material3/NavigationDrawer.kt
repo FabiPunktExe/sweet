@@ -1,12 +1,13 @@
 package de.fabiexe.sweet.material3
 
 import androidx.compose.runtime.Composable
+import de.fabiexe.sweet.foundation.layout.ColumnScope
 import de.fabiexe.sweet.ui.Modifier
 import de.fabiexe.sweet.ui.graphics.Color
 
 @Composable
 expect fun ModalNavigationDrawer(
-    drawerContent: @Composable () -> Unit,
+    drawerContent: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier,
     open: Boolean = false,
     onClose: (() -> Unit)? = null,
@@ -17,7 +18,7 @@ expect fun ModalNavigationDrawer(
 
 @Composable
 expect fun PermanentNavigationDrawer(
-    drawerContent: @Composable () -> Unit,
+    drawerContent: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier,
     width: Float = 360f,
     content: @Composable () -> Unit

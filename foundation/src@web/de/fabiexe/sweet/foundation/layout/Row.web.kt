@@ -10,12 +10,19 @@ import web.dom.document
 import web.html.HTMLDivElement
 import web.html.HTMLElement
 
+object RowScopeImpl : RowScope {
+    override fun Modifier.weight(weight: Float): Modifier {
+        require(weight > 0f) { "invalid weight; must be greater than zero" }
+        return this then WeightElement(weight)
+    }
+}
+
 @Composable
 actual fun Row(
     modifier: Modifier,
     horizontalArrangement: Arrangement,
     verticalAlignment: Alignment,
-    content: @Composable () -> Unit
+    content: @Composable RowScope.() -> Unit
 ) {
     ComposeNode<HTMLDivElement, DomApplier>(
         factory = {
@@ -32,6 +39,6 @@ actual fun Row(
             set(verticalAlignment, HTMLDivElement::applyAlignment)
             set(modifier, HTMLElement::applyModifier)
         },
-        content = content
+        content = { RowScopeImpl.content() }
     )
 }

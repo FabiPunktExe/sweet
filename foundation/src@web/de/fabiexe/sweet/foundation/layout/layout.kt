@@ -1,11 +1,15 @@
 package de.fabiexe.sweet.foundation.layout
 
+import androidx.compose.runtime.Immutable
 import de.fabiexe.sweet.ui.Modifier
 import de.fabiexe.sweet.ui.fold
 import de.fabiexe.sweet.ui.input.pointer.PointerHoverIconElement
 import de.fabiexe.sweet.ui.input.pointer.PointerIcon
 import web.html.HTMLDivElement
 import web.html.HTMLElement
+
+@Immutable
+data class WeightElement(val weight: Float) : Modifier.Element
 
 fun HTMLDivElement.applyArrangement(arrangement: Arrangement) {
     when (arrangement.orientation) {
@@ -23,6 +27,18 @@ fun HTMLDivElement.applyArrangement(arrangement: Arrangement) {
 fun HTMLElement.applyModifier(modifier: Modifier) {
     applyPadding(modifier)
     applySize(modifier)
+    applyWeight(modifier)
+}
+
+fun HTMLElement.applyWeight(modifier: Modifier) {
+    val weight = modifier.fold<Float?, WeightElement>(null) { _, element -> element.weight }
+    if (weight != null) {
+        style.flexGrow = weight.toString()
+        style.flexBasis = "0%"
+    } else {
+        style.flexGrow = ""
+        style.flexBasis = ""
+    }
 }
 
 fun HTMLElement.applyPadding(modifier: Modifier) {

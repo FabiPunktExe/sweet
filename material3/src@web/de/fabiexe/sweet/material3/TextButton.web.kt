@@ -99,7 +99,7 @@ actual fun TextButton(
                         .padding(size.contentPadding),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.Center,
-                    content = content
+                    content = { content() }
                 )
             }
         }

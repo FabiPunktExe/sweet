@@ -2,6 +2,8 @@ package de.fabiexe.sweet.material3
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ComposeNode
+import de.fabiexe.sweet.foundation.layout.ColumnScope
+import de.fabiexe.sweet.foundation.layout.ColumnScopeImpl
 import de.fabiexe.sweet.foundation.layout.applyModifier
 import de.fabiexe.sweet.foundation.layout.fillMaxSize
 import de.fabiexe.sweet.ui.DomApplier
@@ -18,7 +20,7 @@ private const val scrimFadeTransition = "opacity 250ms $drawerEasing"
 
 @Composable
 actual fun ModalNavigationDrawer(
-    drawerContent: @Composable () -> Unit,
+    drawerContent: @Composable ColumnScope.() -> Unit,
     modifier: Modifier,
     open: Boolean,
     onClose: (() -> Unit)?,
@@ -98,7 +100,7 @@ actual fun ModalNavigationDrawer(
                     set(width) { style.width = "${it}px" }
                     set(drawerContainerColor) { style.backgroundColor = it.toCssString() }
                 },
-                content = drawerContent
+                content = { ColumnScopeImpl.drawerContent() }
             )
         }
     )
@@ -106,7 +108,7 @@ actual fun ModalNavigationDrawer(
 
 @Composable
 actual fun PermanentNavigationDrawer(
-    drawerContent: @Composable () -> Unit,
+    drawerContent: @Composable ColumnScope.() -> Unit,
     modifier: Modifier,
     width: Float,
     content: @Composable () -> Unit
@@ -140,7 +142,7 @@ actual fun PermanentNavigationDrawer(
                     set(width) { style.width = "${it}px" }
                     set(drawerContainerColor) { style.backgroundColor = it.toCssString() }
                 },
-                content = drawerContent
+                content = { ColumnScopeImpl.drawerContent() }
             )
 
             ComposeNode<HTMLDivElement, DomApplier>(

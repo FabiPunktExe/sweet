@@ -1,6 +1,7 @@
 package de.fabiexe.sweet.foundation.layout
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import de.fabiexe.sweet.ui.CombinedModifier
@@ -9,8 +10,15 @@ import androidx.compose.ui.CombinedModifier as AndroidxCombinedModifier
 import androidx.compose.ui.Modifier as AndroidxModifier
 import de.fabiexe.sweet.ui.toAndroidxModifier as uiToAndroidxModifier
 
+@Immutable
+data class AndroidxModifierElement(
+    val weight: Float,
+    val modifier: AndroidxModifier
+) : Modifier.Element
+
 fun Modifier.toAndroidxModifier(): AndroidxModifier = when (this) {
     is CombinedModifier -> AndroidxCombinedModifier(first.toAndroidxModifier(), second.toAndroidxModifier())
+    is AndroidxModifierElement -> modifier
     is PaddingElement -> when {
         paddingValues.isAll() -> AndroidxModifier.padding(all = paddingValues.left.dp)
         paddingValues.isHorizontalVertical() -> AndroidxModifier.padding(

@@ -5,6 +5,8 @@ import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.PermanentDrawerSheet
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.*
+import de.fabiexe.sweet.foundation.layout.ColumnScope
+import de.fabiexe.sweet.foundation.layout.ColumnScopeImpl
 import de.fabiexe.sweet.foundation.layout.toAndroidxModifier
 import de.fabiexe.sweet.foundation.layout.width
 import de.fabiexe.sweet.ui.Modifier
@@ -15,7 +17,7 @@ import androidx.compose.material3.PermanentNavigationDrawer as AndroidxPermanent
 
 @Composable
 actual fun ModalNavigationDrawer(
-    drawerContent: @Composable () -> Unit,
+    drawerContent: @Composable ColumnScope.() -> Unit,
     modifier: Modifier,
     open: Boolean,
     onClose: (() -> Unit)?,
@@ -52,7 +54,7 @@ actual fun ModalNavigationDrawer(
                     .toAndroidxModifier(),
                 drawerContainerColor = currentColorScheme().surfaceVariant.toAndroidxColor()
             ) {
-                drawerContent()
+                ColumnScopeImpl(this).drawerContent()
             }
         },
         modifier = modifier.toAndroidxModifier(),
@@ -64,7 +66,7 @@ actual fun ModalNavigationDrawer(
 
 @Composable
 actual fun PermanentNavigationDrawer(
-    drawerContent: @Composable () -> Unit,
+    drawerContent: @Composable ColumnScope.() -> Unit,
     modifier: Modifier,
     width: Float,
     content: @Composable () -> Unit
@@ -77,7 +79,7 @@ actual fun PermanentNavigationDrawer(
                     .toAndroidxModifier(),
                 drawerContainerColor = currentColorScheme().surfaceVariant.toAndroidxColor()
             ) {
-                drawerContent()
+                ColumnScopeImpl(this).drawerContent()
             }
         },
         modifier = modifier.toAndroidxModifier(),
